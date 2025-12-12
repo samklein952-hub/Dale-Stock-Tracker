@@ -1,0 +1,934 @@
+:root {
+    /* Light Theme (Default) */
+    --bg-color: #f3f4f6;
+    --card-bg: #ffffff;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --border-color: #e5e7eb;
+    --primary-color: #2563eb;
+    --primary-hover: #1d4ed8;
+    --danger-color: #ef4444;
+    --success-color: #10b981;
+    --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --header-bg: #f8fafc;
+    --hover-bg: #f9fafb;
+}
+
+[data-theme="dark"] {
+    /* Dark Theme */
+    --bg-color: #1a1a1a;
+    --card-bg: #2d2d2d;
+    --text-primary: #f9fafb;
+    --text-secondary: #9ca3af;
+    --border-color: #404040;
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    --header-bg: #2d2d2d;
+    --hover-bg: #374151;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Header --- */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.logo-section h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+/* No Tabs */
+
+/* --- Summary Cards --- */
+.summary-cards {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.card {
+    background: var(--surface);
+    flex: 1;
+    padding: 1.5rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.card-green {
+    background: rgba(16, 185, 129, 0.1) !important;
+    border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+.card-green .card-label,
+.card-green .card-value {
+    color: #059669;
+    /* Darker Green Text */
+}
+
+.card-red {
+    background: rgba(239, 68, 68, 0.1) !important;
+    border-color: rgba(239, 68, 68, 0.3) !important;
+}
+
+.card-red .card-label,
+.card-red .card-value {
+    color: #dc2626;
+    /* Darker Red Text */
+}
+
+.card-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.card-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* --- Toolbar --- */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+    background: transparent;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+/* Header */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.icon-btn:hover {
+    background-color: var(--hover-bg);
+}
+
+/* Tabs Navigation */
+.nav-tabs {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 0;
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 12px 4px;
+    cursor: pointer;
+    position: relative;
+    transition: color 0.2s;
+}
+
+.tab-btn:hover {
+    color: var(--text-primary);
+}
+
+.tab-btn.active {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    /* Overlap border */
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 3px 3px 0 0;
+}
+
+/* View Content */
+.view-content {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.view-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Earnings Calendar Styles */
+.earnings-month-section {
+    margin-bottom: 32px;
+}
+
+.month-header {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.earnings-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.earnings-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.ec-date-box {
+    background-color: var(--bg-color);
+    padding: 8px 12px;
+    border-radius: 8px;
+    text-align: center;
+    min-width: 60px;
+}
+
+.ec-day {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+.ec-month {
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.ec-est-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    background: var(--bg-color);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+/* Market Pulse Cards (Existing, slightly updated for removed Sentiment) */
+.market-pulse {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.summary-card {
+    background-color: var(--card-bg);
+    padding: 24px 32px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    /* Increased shadow */
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s;
+    min-width: 220px;
+    text-align: center;
+}
+
+/* Premium Gradients */
+.card-gainer {
+    background: linear-gradient(135deg, rgba(240, 253, 244, 0.8), var(--card-bg));
+}
+
+.card-loser {
+    background: linear-gradient(135deg, rgba(254, 242, 242, 0.8), var(--card-bg));
+}
+
+[data-theme="dark"] .summary-card {
+    background: var(--card-bg);
+    /* Reset gradient in dark mode or use subtle tint */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0));
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+}
+
+.summary-card h3 {
+    margin: 0 0 12px 0;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+}
+
+.stat {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.stat.green {
+    color: var(--success-color);
+}
+
+.stat.red {
+    color: var(--danger-color);
+}
+
+.stat.blue {
+    color: var(--primary-color);
+}
+
+/* --- Animations --- */
+.earnings-cell {
+    transition: opacity 0.3s ease;
+}
+
+/* Calendar Grid Overhaul */
+.calendar-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background-color: var(--card-bg);
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+}
+
+.calendar-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.calendar-nav-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    transition: background-color 0.2s;
+}
+
+.calendar-nav-btn:hover {
+    background-color: var(--hover-bg);
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background-color: var(--card-bg);
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    padding: 8px 0;
+}
+
+.weekday-header {
+    text-align: center;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.calendar-grid-view {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    background-color: var(--border-color);
+    /* Lines between cells */
+    gap: 1px;
+    border: 1px solid var(--border-color);
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
+}
+
+.calendar-day {
+    background-color: var(--card-bg);
+    min-height: 100px;
+    padding: 8px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.calendar-day.other-month {
+    background-color: var(--bg-color);
+    opacity: 0.5;
+}
+
+.day-number {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-align: right;
+    margin-bottom: 4px;
+}
+
+.calendar-day.today .day-number {
+    color: var(--primary-color);
+}
+
+.calendar-chip {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    background-color: var(--hover-bg);
+    border: 1px solid var(--border-color);
+    cursor: default;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: transform 0.1s;
+    text-align: left;
+}
+
+.calendar-chip:hover {
+    transform: scale(1.02);
+    z-index: 2;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.calendar-chip.chip-est {
+    background-color: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 1px dashed var(--border-color);
+}
+
+.calendar-chip.chip-confirmed {
+    background-color: #3b82f6;
+    /* Official Blue */
+    color: white;
+    border: none;
+}
+
+[data-theme="dark"] .calendar-chip.chip-est {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-secondary);
+    border: 1px dashed var(--border-color);
+}
+
+[data-theme="dark"] .calendar-chip.chip-confirmed {
+    background-color: #3b82f6;
+    /* Official Blue */
+    color: white;
+}
+
+/* Range Bar Styles */
+.range-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 140px;
+    /* Fixed width for consistency */
+}
+
+.range-val {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    width: 35px;
+    /* Fixed width for alignment */
+    text-align: right;
+}
+
+.range-val:last-child {
+    text-align: left;
+}
+
+.range-track {
+    flex-grow: 1;
+    height: 4px;
+    background-color: #e5e7eb;
+    border-radius: 2px;
+    position: relative;
+}
+
+[data-theme="dark"] .range-track {
+    background-color: #404040;
+}
+
+.range-dot {
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background-color: var(--text-primary);
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px var(--card-bg);
+    /* subtle border effect */
+}
+
+/* Actions Bar */
+.actions-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 16px;
+    background-color: var(--card-bg);
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-color);
+}
+
+.controls-left {
+    display: flex;
+    gap: 10px;
+    /* Small margin as requested */
+    flex-grow: 1;
+    max-width: 500px;
+}
+
+.controls-right {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Inputs & Buttons */
+input[type="text"] {
+    padding: 10px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    width: 200px;
+    /* Fixed width for search */
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    flex-grow: 1;
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* Hide native datalist arrow */
+input::-webkit-calendar-picker-indicator {
+    display: none !important;
+    opacity: 0;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    font-size: 0.9rem;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+button:hover {
+    background-color: var(--hover-bg);
+}
+
+button.primary-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+}
+
+button.primary-btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+button.secondary-btn {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+button.secondary-btn:hover {
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+}
+
+/* Table */
+.portfolio-section {
+    background-color: var(--card-bg);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    /* Optional: Max height for sticky header within section, 
+       but "sticky" typically works against the window unless overflow is set. 
+       If we want window scrolling, leave max-height unset. */
+}
+
+/* Table - Spectacular Hover */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background-color: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    padding: 16px 24px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    position: sticky;
+    top: 0;
+    background-color: var(--header-bg);
+    z-index: 10;
+    box-shadow: 0 1px 0 var(--border-color);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s;
+}
+
+th:hover {
+    background-color: var(--hover-bg);
+}
+
+/* Sorting Arrows */
+th[data-key]::after {
+    content: '';
+    display: inline-block;
+    margin-left: 6px;
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 4px solid var(--text-secondary);
+    vertical-align: middle;
+    opacity: 0.5;
+}
+
+th.sort-asc::after {
+    border-top: none;
+    border-bottom: 4px solid var(--primary-color);
+    opacity: 1;
+}
+
+th.sort-desc::after {
+    border-top: 4px solid var(--primary-color);
+    border-bottom: none;
+    opacity: 1;
+}
+
+td {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    transition: background-color 0.15s;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background-color: var(--hover-bg);
+}
+
+/* Column Alignment */
+th:nth-child(1),
+td:nth-child(1) {
+    text-align: left;
+}
+
+/* Symbol */
+th:nth-child(2),
+td:nth-child(2),
+/* Price */
+th:nth-child(3),
+td:nth-child(3) {
+    text-align: right;
+}
+
+/* Day % */
+
+th:nth-child(4),
+td:nth-child(4) {
+    text-align: center;
+}
+
+/* 52W Range (Visual) */
+
+th:nth-child(5),
+td:nth-child(5),
+/* P/E */
+th:nth-child(6),
+td:nth-child(6),
+/* Mkt Cap */
+th:nth-child(7),
+td:nth-child(7) {
+    text-align: right;
+}
+
+/* Earnings (actually date is string, maybe center? User kept it numeric align previously. I'll keep default or right. Dates usually look good Right or Center. Let's keep Right for consistency with requested "Previous" style unless overridden. Wait, Earnings is text? Yes. Let's Center Earnings? No, stick to Plan: High/Low were right. Range is visual. */
+
+th:nth-last-child(1),
+td:nth-last-child(1) {
+    text-align: center;
+}
+
+/* Badges */
+.badge-green {
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-block;
+}
+
+.badge-red {
+    background-color: #fee2e2;
+    color: #991b1b;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-block;
+}
+
+/* Dark Mode Overrides for Badges to ensure contrast */
+[data-theme="dark"] .badge-green {
+    background-color: rgba(22, 101, 52, 0.3);
+    color: #4ade80;
+}
+
+[data-theme="dark"] .badge-red {
+    background-color: rgba(153, 27, 27, 0.3);
+    color: #f87171;
+}
+
+.company-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.company-logo {
+    width: 32px;
+    /* Slightly larger for visibility */
+    height: 32px;
+    border-radius: 50%;
+    object-fit: contain;
+    /* Ensure logo fits circle */
+    background-color: white;
+    /* Force white bg for transparent logos */
+    border: 1px solid var(--border-color);
+}
+
+.price-cell {
+    font-weight: 700;
+    font-size: 1.1em;
+    color: var(--text-primary);
+}
+
+.company-name {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.delete-btn {
+    color: var(--danger-color);
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.delete-btn:hover {
+    background: var(--danger-color);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Toast */
+.toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.toast {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-color);
+    min-width: 300px;
+    animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.3s ease;
+    color: var(--text-primary);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .dashboard-header,
+    .actions-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .market-pulse {
+        grid-template-columns: 1fr;
+    }
+
+    .input-group {
+        max-width: none;
+        flex-direction: column;
+    }
+
+    .table-wrapper {
+        margin: 0 -24px;
+        border-radius: 0;
+    }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Tracker Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="logo-section">
+                <h1>Stock Tracker</h1>
+            </div>
+            <!-- No Tabs as requested -->
+            <div class="header-actions">
+                <button id="themeToggle" class="theme-btn">🌙</button>
+            </div>
+        </header>
+
+        <!-- Summary Cards (Side-by-Side) -->
+        <div class="summary-cards">
+            <div class="card">
+                <div class="card-label">Top Gainer</div>
+                <div class="card-value success" id="topGainer">--</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Top Loser</div>
+                <div class="card-value danger" id="topLoser">--</div>
+            </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <div class="search-group">
+                <input type="text" id="tickerInput" placeholder="Symbol (e.g. NVDA)" list="stock-suggestions"
+                    autocomplete="off">
+                <datalist id="stock-suggestions"></datalist>
+                <button id="addBtn">Add Asset</button>
+            </div>
+
+            <div class="actions-retog">
+                <button id="refreshBtn"><span class="icon">↻</span> Refresh</button>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Table -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-key="symbol">Asset</th>
+                        <th data-key="price">Price</th>
+                        <th data-key="dayChange">Day %</th>
+                        <th data-key="range">52W Range</th>
+                        <th data-key="peRatio">P/E</th>
+                        <th data-key="marketCap">Mkt Cap</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="portfolioBody">
+                    <!-- Rows injected by JS -->
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
